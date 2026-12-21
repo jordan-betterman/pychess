@@ -1,0 +1,87 @@
+name: Bug Report
+description: Report a bug, crash, or unexpected behavior for pychess
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+    value: |
+      Thanks for taking the time to report a bug! Please fill out the details below so we can reproduce and fix it quickly.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear and concise description of the bug and what you expected to happen.
+      placeholder: Expected `foo()` to return a `dict`, but it returned as `None`.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal Reproducible Example
+      description: Please provide a self-contained snippet of code that triggers the bug
+      render: python
+      placeholder: |
+        result = foo()
+        print(type(result))
+      validations:
+        required: true
+
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Full Traceback / Logs
+      description: Paste the full traceback here
+      render: shell
+      placeholder: |
+        Traceback (most recent call last):
+          File "main.py", line 4, in <module>
+            ...
+      validations:
+        required: false
+
+  - type: dropdown
+    id: python-version
+    attributes:
+      label: Python Version
+      options:
+        - "3.14"
+        - "3.13"
+        - "3.12"
+        - "3.11"
+        - "3.10"
+        - "Other (specify below)"
+    validations:
+      required: true
+
+  - type: input
+    id: package-version
+    attributes:
+      label: Package Version
+      description: Run `python -c "import pychess; print(pychess.__version__)"`
+      placeholder: e.g. 0.1.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating System
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Docker / Container
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Additional Environment Details (Optional)
+      description: Key dependency versions (i.e., `pip list` or `uv pip list`), if relevant.
+      render: text
+    validations:
+      required: false
